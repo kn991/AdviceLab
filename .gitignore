@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.sqlite3*
+*.sqlite*
+*.db
+*.db-*
+pilot-*.json
+pilot-*.csv
+rebuilt.html
+.venv/
+.env

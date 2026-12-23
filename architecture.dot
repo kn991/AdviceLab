@@ -1,0 +1,42 @@
+digraph app {
+graph[fontname="Arial",bgcolor="white",rankdir=TB,nodesep=.29,ranksep=.36,pad=.11,splines=polyline,compound=true]
+node[fontname="Arial",fontsize=13,color="#859BCE",fontcolor="#182754",style="filled,rounded",fillcolor="#F3F6FF",shape=box,margin="0.18,0.11"]
+edge[fontname="Arial",fontsize=11,arrowsize=.72,color="#47639E",fontcolor="#284674",penwidth=1.2]
+subgraph cluster_client {
+label="Браузер   /   Интерфейс ui.js";color="#BBC8E8";fontcolor="#172654";fontsize=15;margin=14;style=rounded
+author[label="Конструктор\nКейсы и пороги"]
+home[label="Пилот\nСтаж и согласие"]
+play[label="Симулятор\nВыбор и время"]
+out[label="Отчёт\nСравнение и экспорт"]
+{rank=same;author;home;play;out}
+author->home;home->play;play->out
+}
+route[label="send   /   Команда и версия пилота",fillcolor="#213FBD",fontcolor="white"]
+author->route[label="new"]
+home->route[label="enroll"]
+play->route[label="first, final, stop"]
+subgraph cluster_server {
+label="";labelloc=t;color="#9DB1DC";margin=16;style=rounded;fontsize=15;fontcolor="#172654"
+app[label="Python   ·   app.py\nPOST /action\nПроверка версии"]
+eng[label="engine.py\nГруппа, порядок, ответы"]
+calc[label="Расчёт по тройкам\nГраницы и выбор"]
+db[label="SQLite\nПилоты и журналы",shape=cylinder,fillcolor="#E2F4F2"]
+{rank=same;app;eng}
+app->eng[label="команда"]
+app->db[dir=both,label="транзакция"]
+eng->calc[label="ответы"]
+}
+subgraph cluster_off {
+label="";labelloc=t;color="#B8D6D0";style=rounded;fontsize=15;fontcolor="#144F50";margin=16
+js[label="HTML   ·   logic.js\nНазначение и расчёт",fillcolor="#E2F4F2"]
+ls[label="localStorage\nСнимок пилотов",shape=cylinder,fillcolor="#E2F4F2"]
+{rank=same;js;ls}
+js->ls[dir=both]
+}
+route->app[label="HTTP",minlen=1]
+route->js[label="без сервера",minlen=1]
+reply[label="Обновление состояния в браузере\nПилот, журнал и показатели",fillcolor="#E3EAFF"]
+calc->reply[label="JSON"]
+js->reply[label=""]
+reply->out[constraint=false,style=dashed]
+}
